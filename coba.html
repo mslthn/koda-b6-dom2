@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Light</title>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      header {
+        text-align: center;
+        font-size: 50px;
+        font-weight: 700;
+        padding-top: 20px;
+      }
+      main {
+        display: flex;
+        justify-content: center;
+        margin-top: 100px;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 10px;
+        gap: 10px;
+        padding: 30px;
+        background-color: rgb(62, 61, 61);
+      }
+
+      .red,
+      .yellow,
+      .green {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <header>TRAFFIC LIGHT</header>
+
+    <main>
+      <section>
+        <div class="red"></div>
+        <div class="yellow"></div>
+        <div class="green"></div>
+      </section>
+    </main>
+
+    <script>
+      const red = document.querySelector(".red");
+      const yellow = document.querySelector(".yellow");
+      const green = document.querySelector(".green");
+
+      const changeColor = () => {
+        red.style.backgroundColor = "red";
+        yellow.style.backgroundColor = "grey";
+        green.style.backgroundColor = " grey";
+        setTimeout(() => {
+          red.style.backgroundColor = "grey";
+          yellow.style.backgroundColor = "yellow";
+
+          setTimeout(() => {
+            yellow.style.backgroundColor = "grey";
+            green.style.backgroundColor = "green";
+            setTimeout(() => {
+              green.style.backgroundColor = "green";
+              changeColor();
+            }, 3000);
+          }, 2000);
+        }, 3000);
+      };
+
+      changeColor();
+    </script>
+  </body>
+</html>

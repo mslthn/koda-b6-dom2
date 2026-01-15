@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Lampu lalu lintas</h1>
+    <div class="box">
+        <div class="red" id="red"></div>
+        <div class="yellow" id="yellow"></div>
+        <div class="green" id="green"></div>
+    </div>
+
+    <script>
+        const onRed = document.getElementById("red") //3
+        const onYellow = document.getElementById("yellow") //2
+        const onGreen = document.getElementById("green") //3
+        // const onRed = document.getElementById("red").classList;
+        // const onYellow = yellow.classList;
+        // const onGreen = green.classList;
+
+        // if(true){
+        //     window.setTimeout(function(){
+        //         document.getElementById("red").style.backgroundColor="red";
+        //     }, 3000);
+        //     window.setTimeout(function(){
+        //         document.getElementById("red").style.backgroundColor="rgba(255, 0, 0, 0.5)";
+        //         document.getElementById("yellow").style.backgroundColor="yellow";
+        //     }, 2000);
+        //     window.setTimeout(function(){
+        //         document.getElementById("yellow").style.backgroundColor="rgba(255, 255, 0, 0.5)";
+        //         document.getElementById("green").style.backgroundColor="green";
+        //     }, 3000)
+        // }
+
+        const trafficLight = () => {
+            red.style.backgroundColor = "red";
+            yellow.style.backgroundColor = "rgba(255, 255, 0, 0.5)";
+            green.style.backgroundColor = "rgba(0, 128, 0, 0.5)";
+            setTimeout(() => {
+                red.style.backgroundColor = "rgba(255, 0, 0, 0.5)";
+                yellow.style.backgroundColor = "yellow";
+                setTimeout(() => {
+                    yellow.style.backgroundColor = "rgba(255, 255, 0, 0.5)";
+                    green.style.backgroundColor = "green";
+                    setTimeout(() => {
+                        green.style.backgroundColor = "green";
+                        trafficLight();
+                    }, 3000);
+                }, 2000);
+            }, 3000);
+        };
+
+        trafficLight();
+    </script>
+</body>
+
+</html>
